@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manipulação de Elementos com JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div>
+      <p class="eyebrow">LABORATÓRIO DE JAVASCRIPT</p>
+      <h1>Manipulação de Elementos com JavaScript</h1>
+      <p>Edite HTML, CSS e JavaScript e veja o resultado na página interativa.</p>
+    </div>
+    <button id="btnExecutar" class="btn-executar">▶ Executar código</button>
+  </header>
+
+  <main class="container">
+
+    <section class="painel-explicacao">
+      <h2>Como testar</h2>
+      <p>
+        Os três consoles já vêm preenchidos. No console JavaScript, os exemplos de teste
+        estão comentados. Retire <strong>um comentário por vez</strong>, clique em
+        <strong>Executar código</strong> e observe a página abaixo.
+      </p>
+    </section>
+
+    <section class="consoles">
+      <article class="console-card">
+        <div class="console-header html-header">
+          <span class="bolinhas"><i></i><i></i><i></i></span>
+          <strong>HTML</strong>
+        </div>
+        <textarea id="editorHTML" spellcheck="false"><section class="demo">
+  <div class="hero-demo">
+    <span class="tag-demo">&lt;DOM /&gt;</span>
+    <h2 id="titulo">Olá! Vamos manipular esta página.</h2>
+    <p id="mensagem" class="mensagem">
+      Use o JavaScript para alterar texto, estilos, classes e eventos.
+    </p>
+  </div>
+
+  <div class="grid-demo">
+    <div class="card-demo" id="cardPrincipal">
+      <h3>1. Seleção de elementos</h3>
+      <p class="texto-card">Este é um elemento com classe.</p>
+      <span>Elemento com tag span</span>
+    </div>
+
+    <div class="card-demo">
+      <h3>2. innerHTML e textContent</h3>
+      <p id="resultadoTexto">Texto original.</p>
+      <div id="areaHTML">Conteúdo original.</div>
+    </div>
+
+    <div class="card-demo">
+      <h3>3. value</h3>
+      <label for="campoNome">Digite seu nome:</label>
+      <input id="campoNome" type="text" placeholder="Seu nome">
+      <p>Valor digitado: <strong id="valorDigitado">---</strong></p>
+    </div>
+
+    <div class="card-demo">
+      <h3>4. style e classList</h3>
+      <button id="btnEstilo" type="button">Teste de estilo</button>
+      <button id="btnClasse" type="button">Teste de classe</button>
+      <div id="caixaTeste" class="caixa-teste">Clique nos botões para testar.</div>
+    </div>
+
+    <div class="card-demo">
+      <h3>5. Eventos de mouse</h3>
+      <button id="btnMouse" type="button">Clique / duplo clique / passe o mouse</button>
+      <p id="statusMouse">Aguardando evento...</p>
+    </div>
+
+    <div class="card-demo">
+      <h3>6. Eventos de teclado</h3>
+      <input id="campoTeclado" type="text" placeholder="Digite alguma coisa">
+      <p id="statusTeclado">Aguardando teclado...</p>
+    </div>
+
+    <div class="card-demo">
+      <h3>7. Formulário</h3>
+      <form id="formTeste">
+        <input id="emailTeste" type="email" placeholder="seu@email.com" required>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="resultadoForm">O formulário ainda não foi enviado.</p>
+    </div>
+
+    <div class="card-demo">
+      <h3>8. querySelectorAll()</h3>
+      <ul id="listaItens">
+        <li class="item-lista">Item 1</li>
+        <li class="item-lista">Item 2</li>
+        <li class="item-lista">Item 3</li>
+      </ul>
+      <p id="contadorItens">3 itens encontrados.</p>
+    </div>
+  </div>
+</section></textarea>
+      </article>
+
+      <article class="console-card">
+        <div class="console-header css-header">
+          <span class="bolinhas"><i></i><i></i><i></i></span>
+          <strong>CSS</strong>
+        </div>
+        <textarea id="editorCSS" spellcheck="false">* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172033;
+}
+
+.demo {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero-demo {
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #172033, #263a64);
+  color: white;
+  margin-bottom: 20px;
+}
+
+.tag-demo {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #172033;
+  font-weight: bold;
+}
+
+.hero-demo h2 {
+  margin: 12px 0 8px;
+}
+
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card-demo {
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+}
+
+.card-demo h3 {
+  margin-top: 0;
+}
+
+.card-demo input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.card-demo button {
+  border: 0;
+  padding: 10px 13px;
+  margin: 4px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.card-demo button:hover {
+  opacity: .88;
+}
+
+.caixa-teste {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  transition: .2s;
+}
+
+.caixa-teste.destaque {
+  background: #facc15;
+  transform: scale(1.02);
+  font-weight: bold;
+}
+
+.caixa-teste.ativo {
+  border: 3px solid #2563eb;
+}
+
+.mensagem {
+  opacity: .9;
+}
+
+.item-lista {
+  margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+  .grid-demo {
+    grid-template-columns: 1fr;
+  }
+}</textarea>
+      </article>
+
+      <article class="console-card">
+        <div class="console-header js-header">
+          <span class="bolinhas"><i></i><i></i><i></i></span>
+          <strong>JavaScript</strong>
+        </div>
+        <textarea id="editorJS" spellcheck="false">// =====================================================
+// MANIPULAÇÃO DE ELEMENTOS COM JAVASCRIPT
+// =====================================================
+// COMO TESTAR:
+// 1. Retire os comentários de UM bloco por vez.
+// 2. Clique em "Executar código".
+// 3. Observe o resultado na página abaixo.
+// 4. Depois, comente novamente e teste outro bloco.
+//
+// DICA: não retire todos os comentários de uma vez.
+// Assim você consegue entender cada método separadamente.
+
+
+// -----------------------------------------------------
+// 1) getElementById()
+// -----------------------------------------------------
+// Seleciona UM elemento pelo atributo id.
+//
+// const titulo = document.getElementById("titulo");
+// titulo.textContent = "Título alterado com getElementById()";
+
+
+// -----------------------------------------------------
+// 2) querySelector()
+// -----------------------------------------------------
+// Seleciona o PRIMEIRO elemento que combina com um seletor CSS.
+//
+// const mensagem = document.querySelector(".mensagem");
+// mensagem.textContent = "Peguei o primeiro elemento pela classe!";
+
+
+// -----------------------------------------------------
+// 3) querySelectorAll()
+// -----------------------------------------------------
+// Seleciona TODOS os elementos que combinam com o seletor.
+// O resultado é uma NodeList.
+//
+// const itens = document.querySelectorAll(".item-lista");
+// itens.forEach(function(item, indice) {
+//   item.textContent = "Item alterado: " + (indice + 1);
+// });
+
+
+// -----------------------------------------------------
+// 4) Selecionar por ID, classe e TAG
+// -----------------------------------------------------
+// ID: #titulo
+// Classe: .texto-card
+// Tag: span
+//
+// const porId = document.querySelector("#titulo");
+// const porClasse = document.querySelector(".texto-card");
+// const porTag = document.querySelector("span");
+//
+// porId.style.color = "#2563eb";
+// porClasse.style.fontWeight = "bold";
+// porTag.style.color = "#16a34a";
+
+
+// -----------------------------------------------------
+// 5) innerHTML
+// -----------------------------------------------------
+// Altera o conteúdo HTML de um elemento.
+// Pode inserir outras tags HTML.
+//
+// const areaHTML = document.getElementById("areaHTML");
+// areaHTML.innerHTML = "<strong>Texto criado com innerHTML!</strong>";
+
+
+// -----------------------------------------------------
+// 6) textContent
+// -----------------------------------------------------
+// Altera somente o conteúdo textual.
+//
+// const resultadoTexto = document.getElementById("resultadoTexto");
+// resultadoTexto.textContent = "Texto alterado com textContent!";
+
+
+// -----------------------------------------------------
+// 7) value
+// -----------------------------------------------------
+// Lê ou altera o valor de campos como input.
+//
+// const campoNome = document.getElementById("campoNome");
+// const valorDigitado = document.getElementById("valorDigitado");
+// valorDigitado.textContent = campoNome.value || "Nenhum nome digitado";
+
+
+// -----------------------------------------------------
+// 8) style
+// -----------------------------------------------------
+// Altera diretamente o estilo de um elemento.
+//
+// const caixa = document.getElementById("caixaTeste");
+// caixa.style.backgroundColor = "#bfdbfe";
+// caixa.style.color = "#172033";
+// caixa.style.border = "3px solid #2563eb";
+
+
+// -----------------------------------------------------
+// 9) classList.add()
+// -----------------------------------------------------
+// Adiciona uma classe CSS.
+//
+// const caixa = document.getElementById("caixaTeste");
+// caixa.classList.add("destaque");
+
+
+// -----------------------------------------------------
+// 10) classList.remove()
+// -----------------------------------------------------
+// Remove uma classe CSS.
+//
+// const caixa = document.getElementById("caixaTeste");
+// caixa.classList.remove("destaque");
+
+
+// -----------------------------------------------------
+// 11) classList.toggle()
+// -----------------------------------------------------
+// Se a classe existe, remove.
+// Se não existe, adiciona.
+//
+// const caixa = document.getElementById("caixaTeste");
+// caixa.classList.toggle("destaque");
+
+
+// -----------------------------------------------------
+// 12) classList.contains()
+// -----------------------------------------------------
+// Verifica se uma classe existe.
+// Retorna true ou false.
+//
+// const caixa = document.getElementById("caixaTeste");
+// const possuiClasse = caixa.classList.contains("destaque");
+// console.log("Possui a classe destaque?", possuiClasse);
+
+
+// -----------------------------------------------------
+// 13) addEventListener() + click
+// -----------------------------------------------------
+// Executa uma função quando o usuário clica.
+//
+// const btnMouse = document.getElementById("btnMouse");
+// const statusMouse = document.getElementById("statusMouse");
+//
+// btnMouse.addEventListener("click", function() {
+//   statusMouse.textContent = "Você clicou no botão!";
+// });
+
+
+// -----------------------------------------------------
+// 14) Evento dblclick
+// -----------------------------------------------------
+// Executado quando ocorre um duplo clique.
+//
+// const btnMouse = document.getElementById("btnMouse");
+//
+// btnMouse.addEventListener("dblclick", function() {
+//   document.getElementById("statusMouse").textContent =
+//     "Você deu DOIS cliques!";
+// });
+
+
+// -----------------------------------------------------
+// 15) Eventos mouseover e mouseout
+// -----------------------------------------------------
+// mouseover = mouse entrou no elemento.
+// mouseout  = mouse saiu do elemento.
+//
+// const btnMouse = document.getElementById("btnMouse");
+// const statusMouse = document.getElementById("statusMouse");
+//
+// btnMouse.addEventListener("mouseover", function() {
+//   statusMouse.textContent = "O mouse entrou no botão!";
+// });
+//
+// btnMouse.addEventListener("mouseout", function() {
+//   statusMouse.textContent = "O mouse saiu do botão!";
+// });
+
+
+// -----------------------------------------------------
+// 16) Evento keydown
+// -----------------------------------------------------
+// Acontece quando uma tecla é pressionada.
+//
+// const campoTeclado = document.getElementById("campoTeclado");
+// const statusTeclado = document.getElementById("statusTeclado");
+//
+// campoTeclado.addEventListener("keydown", function(evento) {
+//   statusTeclado.textContent = "Tecla pressionada: " + evento.key;
+// });
+
+
+// -----------------------------------------------------
+// 17) Evento keyup
+// -----------------------------------------------------
+// Acontece quando uma tecla é solta.
+//
+// const campoTeclado = document.getElementById("campoTeclado");
+// const statusTeclado = document.getElementById("statusTeclado");
+//
+// campoTeclado.addEventListener("keyup", function(evento) {
+//   statusTeclado.textContent = "Tecla solta: " + evento.key;
+// });
+
+
+// -----------------------------------------------------
+// 18) Evento input
+// -----------------------------------------------------
+// Acontece enquanto o usuário modifica o valor do campo.
+//
+// const campoNome = document.getElementById("campoNome");
+// const valorDigitado = document.getElementById("valorDigitado");
+//
+// campoNome.addEventListener("input", function() {
+//   valorDigitado.textContent = campoNome.value || "---";
+// });
+
+
+// -----------------------------------------------------
+// 19) Evento change
+// -----------------------------------------------------
+// Executado quando o valor do campo é alterado e confirmado.
+//
+// const campoNome = document.getElementById("campoNome");
+//
+// campoNome.addEventListener("change", function() {
+//   console.log("O valor foi alterado para:", campoNome.value);
+// });
+
+
+// -----------------------------------------------------
+// 20) Evento submit
+// -----------------------------------------------------
+// Acontece quando o formulário é enviado.
+//
+// const formulario = document.getElementById("formTeste");
+// const resultadoForm = document.getElementById("resultadoForm");
+//
+// formulario.addEventListener("submit", function(evento) {
+//   resultadoForm.textContent = "Formulário enviado!";
+// });
+
+
+// -----------------------------------------------------
+// 21) preventDefault()
+// -----------------------------------------------------
+// Impede o comportamento padrão do navegador.
+// Neste exemplo, impede o formulário de recarregar a página.
+//
+// const formulario = document.getElementById("formTeste");
+// const resultadoForm = document.getElementById("resultadoForm");
+//
+// formulario.addEventListener("submit", function(evento) {
+//   evento.preventDefault();
+//   resultadoForm.textContent = "Envio bloqueado com preventDefault()!";
+// });
+
+
+// -----------------------------------------------------
+// 22) TESTE COMBINADO
+// -----------------------------------------------------
+// Exemplo que junta seleção, evento, value e textContent.
+//
+// const campoNome = document.getElementById("campoNome");
+// const valorDigitado = document.getElementById("valorDigitado");
+//
+// campoNome.addEventListener("input", function() {
+//   valorDigitado.textContent = campoNome.value || "---";
+// });
+
+
+// -----------------------------------------------------
+// FIM DOS EXEMPLOS
+// -----------------------------------------------------
+// Teste um bloco de cada vez.
+// Abra o console do navegador (F12) para ver os console.log().
+</textarea>
+      </article>
+    </section>
+
+    <section class="acoes">
+      <button id="btnExecutar2" class="btn-executar">▶ Executar código</button>
+      <button id="btnResetar" class="btn-secundario">↺ Restaurar exemplos</button>
+      <span id="statusExecucao">Pronto para executar.</span>
+    </section>
+
+    <section class="preview-section">
+      <div class="preview-header">
+        <div>
+          <p class="eyebrow">RESULTADO</p>
+          <h2>Página interativa</h2>
+        </div>
+        <span id="statusPreview">Preview atualizado</span>
+      </div>
+      <iframe id="preview" title="Resultado do código"></iframe>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CodeLab • Manipulação de Elementos com JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
